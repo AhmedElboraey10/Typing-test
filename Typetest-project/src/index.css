@@ -71,3 +71,14 @@ body {
     background-color: var(--bg);
     color: var(--ink);
 }
+
+#root {
+    box-sizing: border-box;
+    min-height: 100vh;
+    max-width: 900px;
+    margin-inline: auto;
+    padding: 20px 16px 48px;
+    font-family: "Sora", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}

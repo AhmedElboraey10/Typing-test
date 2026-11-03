@@ -7,7 +7,7 @@ import { TypingReview } from "../Components/ResultsComponents/TypingReview"
 
 export function Results() {
     return (
-        <div className="mx-auto min-h-screen max-w-225 px-4 pt-5 pb-12 font-sora text-[15px] leading-normal">
+        <>
             <Header currentView="results" />
             <main aria-label="Typing test results">
                 <ResultsHero />
@@ -16,6 +16,6 @@ export function Results() {
                 <TypingReview />
                 <ResultsActions />
             </main>
-        </div>
+        </>
     )
 }

@@ -5,13 +5,13 @@ import { WpmHistoryChart } from "../Components/HistoryComponents/WpmHistoryChart
 
 export function History() {
     return (
-        <div className="mx-auto min-h-screen max-w-225 px-4 pt-5 pb-12 font-sora text-[15px] leading-normal">
+        <>
             <Header currentView="history" />
             <main aria-label="Typing test history">
                 <HistoryStats />
                 <WpmHistoryChart />
                 <AttemptsTable />
             </main>
-        </div>
+        </>
     )
 }
