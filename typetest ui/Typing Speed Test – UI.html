@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Typing Speed Test – UI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div class="logo"><i>⌨</i>typetest</div>
+            <div class="right">
+                <nav aria-label="Views">
+                    <button data-view="test" aria-current="true">Test</button>
+                    <button data-view="results">Results</button>
+                    <button data-view="history">History</button>
+                </nav>
+                <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode"
+                    title="Toggle theme">☾</button>
+            </div>
+        </header>
+
+        <!-- A + B: Configuration + Typing session -->
+        <section class="view" id="view-test">
+            <div class="panel config" id="config">
+                <div class="group" data-key="duration"><span>Time</span>
+                    <button class="chip" data-v="15" aria-pressed="false">15</button>
+                    <button class="chip" data-v="30" aria-pressed="true">30</button>
+                    <button class="chip" data-v="60" aria-pressed="false">60</button>
+                    <button class="chip" data-v="120" aria-pressed="false">120</button>
+                </div>
+                <div class="group" data-key="level"><span>Level</span>
+                    <button class="chip" data-v="easy" aria-pressed="false">Easy</button>
+                    <button class="chip" data-v="medium" aria-pressed="true">Medium</button>
+                    <button class="chip" data-v="hard" aria-pressed="false">Hard</button>
+                </div>
+                <div class="group" data-key="mode"><span>Text</span>
+                    <button class="chip" data-v="words" aria-pressed="true">Words</button>
+                    <button class="chip" data-v="quotes" aria-pressed="false">Quotes</button>
+                </div>
+                <div class="group"><span>Extras</span>
+                    <button class="chip" data-toggle="punctuation" aria-pressed="false">@ Punctuation</button>
+                    <button class="chip" data-toggle="numbers" aria-pressed="true"># Numbers</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="live" id="live-stats" aria-live="off">
+                    <div class="timer"><b id="live-time">30</b><small>seconds</small></div>
+                    <div><b id="live-wpm">0</b><small>wpm</small></div>
+                    <div><b id="live-acc">100%</b><small>accuracy</small></div>
+                </div>
+                <div class="bar" role="progressbar" aria-label="Time elapsed"><i id="progress"></i></div>
+
+                <div class="text" id="text-display" tabindex="0" aria-label="Typing area. Click and start typing.">
+                    <span class="word"><span class="ch correct">t</span><span class="ch correct">h</span><span
+                            class="ch correct">e</span></span>
+                    <span class="word"><span class="ch correct">q</span><span class="ch correct">u</span><span
+                            class="ch incorrect">o</span><span class="ch correct">c</span><span
+                            class="ch correct">k</span></span>
+                    <span class="word error"><span class="ch correct">b</span><span class="ch incorrect">e</span><span
+                            class="ch correct">o</span><span class="ch correct">w</span><span
+                            class="ch extra">n</span></span>
+                    <span class="word"><span class="ch current">f</span><span class="ch">o</span><span
+                            class="ch">x</span></span>
+                    <span class="word"><span class="ch">j</span><span class="ch">u</span><span class="ch">m</span><span
+                            class="ch">p</span><span class="ch">s</span></span>
+                    <span class="word"><span class="ch">o</span><span class="ch">v</span><span class="ch">e</span><span
+                            class="ch">r</span></span>
+                    <span class="word"><span class="ch">4</span><span class="ch">2</span></span>
+                    <span class="word"><span class="ch">l</span><span class="ch">a</span><span class="ch">z</span><span
+                            class="ch">y</span></span>
+                    <span class="word"><span class="ch">d</span><span class="ch">o</span><span class="ch">g</span><span
+                            class="ch">s</span></span>
+                    <span class="word"><span class="ch">a</span><span class="ch">n</span><span
+                            class="ch">d</span></span>
+                    <span class="word"><span class="ch">k</span><span class="ch">e</span><span class="ch">e</span><span
+                            class="ch">p</span></span>
+                    <span class="word"><span class="ch">t</span><span class="ch">y</span><span class="ch">p</span><span
+                            class="ch">i</span><span class="ch">n</span><span class="ch">g</span></span>
+                    <span class="word"><span class="ch">f</span><span class="ch">a</span><span class="ch">s</span><span
+                            class="ch">t</span></span>
+                    <span class="word"><span class="ch">w</span><span class="ch">i</span><span class="ch">t</span><span
+                            class="ch">h</span></span>
+                    <span class="word"><span class="ch">f</span><span class="ch">o</span><span class="ch">c</span><span
+                            class="ch">u</span><span class="ch">s</span></span>
+                </div>
+                <input id="typing-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                    aria-hidden="true" tabindex="-1">
+
+                <div class="actions">
+                    <span>Timer starts on your first key</span>
+                    <button class="btn" id="restart-btn"><kbd>Tab</kbd> Restart</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- C: Results -->
+        <section class="view" id="view-results" hidden>
+            <div class="hero">
+                <div class="panel"><small>WPM</small><b id="r-wpm">62</b></div>
+                <div class="panel"><small>Accuracy</small><b id="r-acc">94%</b></div>
+            </div>
+            <div class="compare panel">
+                <span class="badge" id="r-badge">New best</span>
+                <span id="r-compare">+5 WPM compared to your previous best (57)</span>
+            </div>
+            <div class="stats">
+                <div class="panel stat"><small>Raw WPM</small><b id="r-raw">66</b></div>
+                <div class="panel stat ok"><small>Correct chars</small><b id="r-correct">155</b></div>
+                <div class="panel stat bad"><small>Incorrect chars</small><b id="r-incorrect">10</b></div>
+                <div class="panel stat"><small>Total chars</small><b id="r-total">165</b></div>
+                <div class="panel stat"><small>Test</small><b style="font-size:16px" id="r-config">30s · medium ·
+                        words</b></div>
+            </div>
+            <div class="panel">
+                <h2>Review</h2>
+                <div class="legend"><span style="color:var(--ink)">■ correct</span><span style="color:var(--bad)">■
+                        incorrect</span><span>■ not typed</span></div>
+                <div class="review" id="r-review">
+                    <span class="word"><span class="ch correct">the</span></span>
+                    <span class="word"><span class="ch correct">qu</span><span class="ch incorrect">o</span><span
+                            class="ch correct">ck</span></span>
+                    <span class="word error"><span class="ch correct">b</span><span class="ch incorrect">e</span><span
+                            class="ch correct">ow</span><span class="ch extra">n</span></span>
+                    <span class="word"><span class="ch correct">fox</span></span>
+                    <span class="word"><span class="ch">jumps</span></span>
+                    <span class="word"><span class="ch">over</span></span>
+                </div>
+            </div>
+            <div class="actions"><button class="btn primary" id="again-btn">Try again</button><button class="btn"
+                    data-view="history">View history</button></div>
+        </section>
+
+        <!-- D: History -->
+        <section class="view" id="view-history" hidden>
+            <div class="stats">
+                <div class="panel stat"><small>Best WPM</small><b id="h-best">71</b></div>
+                <div class="panel stat"><small>Average WPM</small><b id="h-avg">58</b></div>
+                <div class="panel stat"><small>Avg accuracy</small><b id="h-acc">95%</b></div>
+                <div class="panel stat"><small>Tests taken</small><b id="h-count">24</b></div>
+            </div>
+            <div class="panel" style="margin-bottom:16px">
+                <h2>WPM across last attempts</h2>
+                <div class="spark" id="h-chart" role="img" aria-label="Bar chart of WPM for last attempts">
+                    <i style="height:48%"></i><i style="height:55%"></i><i style="height:52%"></i><i
+                        style="height:63%"></i><i style="height:60%"></i><i style="height:70%"></i><i
+                        style="height:66%"></i><i style="height:78%"></i><i style="height:74%"></i><i
+                        style="height:88%"></i>
+                </div>
+                <small style="color:var(--mute)">Oldest → newest</small>
+            </div>
+            <div class="panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <h2 style="margin:0">Last 10 attempts</h2>
+                    <button class="btn" id="clear-history">Clear history</button>
+                </div>
+                <div class="table-scroll">
+                    <table id="h-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>WPM</th>
+                                <th>vs previous</th>
+                                <th>Raw</th>
+                                <th>Accuracy</th>
+                                <th>Test</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="best">
+                                <td>Today, 14:20</td>
+                                <td><b>62</b> ★</td>
+                                <td class="delta up">+4</td>
+                                <td>66</td>
+                                <td>94%</td>
+                                <td>30s · medium · words</td>
+                            </tr>
+                            <tr>
+                                <td>Today, 14:12</td>
+                                <td>58</td>
+                                <td class="delta down">−3</td>
+                                <td>63</td>
+                                <td>92%</td>
+                                <td>30s · medium · words</td>
+                            </tr>
+                            <tr>
+                                <td>Yesterday</td>
+                                <td>61</td>
+                                <td class="delta up">+2</td>
+                                <td>64</td>
+                                <td>95%</td>
+                                <td>60s · hard · quotes</td>
+                            </tr>
+                            <tr>
+                                <td>Yesterday</td>
+                                <td>59</td>
+                                <td class="delta up">+6</td>
+                                <td>62</td>
+                                <td>96%</td>
+                                <td>15s · easy · words</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty" id="h-empty" hidden>No tests yet. Finish a test and it shows up here.</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>

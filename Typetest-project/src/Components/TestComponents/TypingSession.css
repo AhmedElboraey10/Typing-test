@@ -1,0 +1,11 @@
+@keyframes typing-caret-blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .typing-caret {
+        animation: none;
+    }
+}

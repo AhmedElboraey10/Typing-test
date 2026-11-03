@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sora: "Sora", system-ui, sans-serif;
+    --font-typing: "JetBrains Mono", monospace;
+}
+
+:root {
+    --bg: #e8ecf1;
+    --panel: #f6f8fb;
+    --ink: #17202b;
+    --mute: #6b7787;
+    --line: #cfd6df;
+    --key: #2b4ee0;
+    --key-ink: #fff;
+    --ok: #17744d;
+    --bad: #c93a35;
+    --bad-bg: #c93a3520;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #10151c;
+        --panel: #18202a;
+        --ink: #e6ebf2;
+        --mute: #8896a8;
+        --line: #2a3543;
+        --key: #6f8bff;
+        --key-ink: #10151c;
+        --ok: #4fd397;
+        --bad: #ff7a73;
+        --bad-bg: #ff7a7326;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #10151c;
+    --panel: #18202a;
+    --ink: #e6ebf2;
+    --mute: #8896a8;
+    --line: #2a3543;
+    --key: #6f8bff;
+    --key-ink: #10151c;
+    --ok: #4fd397;
+    --bad: #ff7a73;
+    --bad-bg: #ff7a7326;
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+}
