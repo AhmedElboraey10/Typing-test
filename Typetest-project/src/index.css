@@ -5,6 +5,19 @@
     --font-typing: "JetBrains Mono", monospace;
 }
 
+@theme inline {
+    --color-bg: var(--bg);
+    --color-panel: var(--panel);
+    --color-ink: var(--ink);
+    --color-mute: var(--mute);
+    --color-line: var(--line);
+    --color-key: var(--key);
+    --color-key-ink: var(--key-ink);
+    --color-ok: var(--ok);
+    --color-bad: var(--bad);
+    --color-bad-bg: var(--bad-bg);
+}
+
 :root {
     --bg: #e8ecf1;
     --panel: #f6f8fb;

@@ -1,11 +1,11 @@
-import { Header } from "../Components/HeaderComponents/Header"
+﻿import { Header } from "../Components/HeaderComponents/Header"
 import { AttemptsTable } from "../Components/HistoryComponents/AttemptsTable"
 import { HistoryStats } from "../Components/HistoryComponents/HistoryStats"
 import { WpmHistoryChart } from "../Components/HistoryComponents/WpmHistoryChart"
 
 export function History() {
     return (
-        <div className="mx-auto min-h-screen max-w-[900px] px-4 pt-5 pb-12 font-sora text-[15px] leading-[1.5]">
+        <div className="mx-auto min-h-screen max-w-225 px-4 pt-5 pb-12 font-sora text-[15px] leading-normal">
             <Header currentView="history" />
             <main aria-label="Typing test history">
                 <HistoryStats />
