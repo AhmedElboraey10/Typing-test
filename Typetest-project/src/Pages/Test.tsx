@@ -2,11 +2,13 @@
 import { TestConfigration } from "../Components/TestComponents/TestConfigration"
 import { TypingSession } from "../Components/TestComponents/TypingSession"
 
-export function Test () {
+export function Test() {
     return (
         <>
             <Header />
-            <main aria-label="Typing speed test">
+            <main
+                aria-label="Typing speed test"
+            >
                 <TestConfigration />
                 <TypingSession />
             </main>
