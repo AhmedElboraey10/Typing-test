@@ -8,9 +8,7 @@ import { TypingReview } from "../Components/ResultsComponents/TypingReview"
 export function Results() {
     return (
         <>
-            <Header
-                currentView="results"
-            />
+            <Header />
             <main
                 aria-label="Typing test results"
             >
