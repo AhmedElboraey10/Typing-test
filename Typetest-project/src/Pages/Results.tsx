@@ -4,11 +4,12 @@ import { ResultsComparison } from "../Components/ResultsComponents/ResultsCompar
 import { ResultsHero } from "../Components/ResultsComponents/ResultsHero"
 import { ResultsStats } from "../Components/ResultsComponents/ResultsStats"
 import { TypingReview } from "../Components/ResultsComponents/TypingReview"
+import type { ChangeThemeProps } from "../App"
 
-export function Results() {
+export function Results( { changeTheme } : ChangeThemeProps ) {
     return (
         <>
-            <Header />
+            <Header changeTheme={ changeTheme } />
             <main
                 aria-label="Typing test results"
             >

@@ -1,5 +1,4 @@
 import "./TypingSession.css"
-
 const correctCharacter = "text-ink"
 const untouchedCharacter = "text-mute"
 const incorrectCharacter = "rounded-sm bg-bad-bg text-bad"

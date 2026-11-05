@@ -1,4 +1,4 @@
-export function TestConfigration( ) {
+export function TestConfigration() {
     return (
         <div
             className="mb-4 flex flex-wrap gap-x-5.5 gap-y-2.5 rounded-[14px] border border-line bg-panel p-4"

@@ -1,4 +1,4 @@
-﻿const tableCell = "whitespace-nowrap border-b border-line px-2.5 py-[9px] text-left"
+const tableCell = "whitespace-nowrap border-b border-line px-2.5 py-[9px] text-left"
 const headingCell = `${ tableCell } text-[13px] font-medium text-mute`
 const bestResultCell = `${ tableCell } bg-[color-mix(in_srgb,var(--key)_12%,transparent)]`
 

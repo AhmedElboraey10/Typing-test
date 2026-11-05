@@ -1,6 +1,7 @@
 import { NavLink } from "react-router"
+import type { ChangeThemeProps } from "../../App"
 
-export function Header() {
+export function Header( { changeTheme } : ChangeThemeProps ) {
     return (
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xl font-bold tracking-[-0.02em]">
@@ -39,6 +40,7 @@ export function Header() {
                     type="button"
                     aria-label="Switch to dark mode"
                     title="Toggle theme"
+                    onClick={changeTheme}
                 >
                     ◐
                 </button>
