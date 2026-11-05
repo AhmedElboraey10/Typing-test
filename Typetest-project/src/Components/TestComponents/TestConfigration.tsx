@@ -1,4 +1,43 @@
+import { useState } from "react";
+
 export function TestConfigration() {
+
+    type time = 15 | 30 | 60 | 120;
+
+    const [ time , setTime ] = useState<time | null>( Number( localStorage.getItem('time') ) as time )
+
+    function changeTime ( value : time ) : void {
+        setTime( value )
+        localStorage.setItem( 'time' , JSON.stringify(value) );
+    }
+
+    type level = 'easy' | 'medium' | 'hard';
+
+    const [ level , setLevel ] = useState<level | null>( localStorage.getItem('level') as level )
+
+    function changeLevel( value : level ) : void {
+        setLevel( value )
+        localStorage.setItem( 'level' , value )
+    }
+
+    type text = 'words' | 'quotes';
+
+    const [ text , setText ] = useState<text | null>( localStorage.getItem('text') as text )
+
+    function changeText( value : text ) : void {
+        setText( value )
+        localStorage.setItem( 'text' , value )
+    }
+
+    type extra = 'punctuation' | 'numbers';
+
+    const [ extra , setExtra ] = useState<extra | null>( localStorage.getItem('extra') as extra )
+
+    function changeExtra( value : extra ) : void {
+        setExtra( value )
+        localStorage.setItem( 'extra' , value )
+    }
+
     return (
         <div
             className="mb-4 flex flex-wrap gap-x-5.5 gap-y-2.5 rounded-[14px] border border-line bg-panel p-4"
@@ -16,32 +55,32 @@ export function TestConfigration() {
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="15"
-                    aria-pressed="false"
+                    aria-pressed={ time === 15 }
+                    onClick={ () => changeTime(15) }
                 >
                     15
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="30"
-                    aria-pressed="true"
+                    aria-pressed={ time === 30 }
+                    onClick={ () => changeTime(30) }
                 >
                     30
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="60"
-                    aria-pressed="false"
+                    aria-pressed={ time === 60 }
+                    onClick={ () => changeTime(60) }
                 >
                     60
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="120"
-                    aria-pressed="false"
+                    aria-pressed={ time === 120 }
+                    onClick={ () => changeTime(120) }
                 >
                     120
                 </button>
@@ -59,24 +98,24 @@ export function TestConfigration() {
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="easy"
-                    aria-pressed="false"
+                    aria-pressed={ level === 'easy' }
+                    onClick={ () => changeLevel('easy') }
                 >
                     Easy
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="medium"
-                    aria-pressed="true"
+                    aria-pressed={ level === 'medium' }
+                    onClick={ () => changeLevel('medium') }
                 >
                     Medium
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="hard"
-                    aria-pressed="false"
+                    aria-pressed={ level === 'hard' }
+                    onClick={ () => changeLevel('hard') }
                 >
                     Hard
                 </button>
@@ -94,16 +133,16 @@ export function TestConfigration() {
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="words"
-                    aria-pressed="true"
+                    aria-pressed={ text === 'words' }
+                    onClick={ () => changeText('words') }
                 >
                     Words
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-v="quotes"
-                    aria-pressed="false"
+                    aria-pressed={ text === 'quotes' }
+                    onClick={ () => changeText('quotes') }
                 >
                     Quotes
                 </button>
@@ -120,18 +159,18 @@ export function TestConfigration() {
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-toggle="punctuation"
-                    aria-pressed="false"
+                    aria-pressed={ extra === 'punctuation' }
+                    onClick={ () => changeExtra('punctuation') }
                 >
-                    @ Punctuation
+                    Punctuation
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    data-toggle="numbers"
-                    aria-pressed="true"
+                    aria-pressed={ extra === 'numbers' }
+                    onClick={ () => changeExtra('numbers') }
                 >
-                    # Numbers
+                    Numbers
                 </button>
             </div>
         </div>
