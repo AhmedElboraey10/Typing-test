@@ -6,9 +6,7 @@ import { WpmHistoryChart } from "../Components/HistoryComponents/WpmHistoryChart
 export function History() {
     return (
         <>
-            <Header
-                currentView="history"
-            />
+            <Header />
             <main
                 aria-label="Typing test history"
             >
