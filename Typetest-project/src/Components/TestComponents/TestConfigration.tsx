@@ -4,7 +4,10 @@ export function TestConfigration() {
 
     type time = 15 | 30 | 60 | 120;
 
-    const [ time , setTime ] = useState<time | null>( Number( localStorage.getItem('time') ) as time )
+    const [ time , setTime ] = useState<time>( () => {
+        const savedTime = Number( localStorage.getItem('time') )
+        return [ 15 , 30 , 60 , 120 ].includes(savedTime) ? savedTime as time : 30
+    } )
 
     function changeTime ( value : time ) : void {
         setTime( value )
@@ -13,7 +16,10 @@ export function TestConfigration() {
 
     type level = 'easy' | 'medium' | 'hard';
 
-    const [ level , setLevel ] = useState<level | null>( localStorage.getItem('level') as level )
+    const [ level , setLevel ] = useState<level>( () => {
+        const savedLevel = localStorage.getItem('level')
+        return savedLevel === 'medium' || savedLevel === 'hard' ? savedLevel : 'easy'
+    } )
 
     function changeLevel( value : level ) : void {
         setLevel( value )
@@ -22,20 +28,25 @@ export function TestConfigration() {
 
     type text = 'words' | 'quotes';
 
-    const [ text , setText ] = useState<text | null>( localStorage.getItem('text') as text )
+    const [ text , setText ] = useState<text>( () => localStorage.getItem('text') === 'quotes' ? 'quotes' : 'words' )
 
     function changeText( value : text ) : void {
         setText( value )
         localStorage.setItem( 'text' , value )
     }
 
-    type extra = 'punctuation' | 'numbers';
+    const [ punctuation , setPunctuation ] = useState<boolean>( () => localStorage.getItem('punctuation') === 'true' )
 
-    const [ extra , setExtra ] = useState<extra | null>( localStorage.getItem('extra') as extra )
+    function changePunctuation( value : boolean ) : void {
+        setPunctuation( value )
+        localStorage.setItem( 'punctuation' , String(value) )
+    }
 
-    function changeExtra( value : extra ) : void {
-        setExtra( value )
-        localStorage.setItem( 'extra' , value )
+    const [ numbers , setNumbers ] = useState<boolean>( () => localStorage.getItem('numbers') !== 'false' )
+
+    function changeNumbers( value : boolean ) : void {
+        setNumbers( value )
+        localStorage.setItem( 'numbers' , String(value) )
     }
 
     return (
@@ -159,16 +170,16 @@ export function TestConfigration() {
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ extra === 'punctuation' }
-                    onClick={ () => changeExtra('punctuation') }
+                    aria-pressed={ punctuation }
+                    onClick={ () => changePunctuation(!punctuation) }
                 >
                     Punctuation
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ extra === 'numbers' }
-                    onClick={ () => changeExtra('numbers') }
+                    aria-pressed={ numbers }
+                    onClick={ () => changeNumbers(!numbers) }
                 >
                     Numbers
                 </button>
