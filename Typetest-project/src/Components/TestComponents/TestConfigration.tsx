@@ -2,51 +2,47 @@ import { useState } from "react";
 
 export function TestConfigration() {
 
-    type time = 15 | 30 | 60 | 120;
+    type userConfigration = {
+        time : 15 | 30 | 60 | 120 ,
+        level : 'easy' | 'medium' | 'hard' ,
+        text : 'words' | 'quotes' ,
+        punctuation : boolean ,
+        number : boolean
+    }
 
-    const [ time , setTime ] = useState<time>( () => {
-        const savedTime = Number( localStorage.getItem('time') )
-        return [ 15 , 30 , 60 , 120 ].includes(savedTime) ? savedTime as time : 30
-    } )
+    const [ time , setTime ] = useState<userConfigration['time'] | null>( Number( localStorage.getItem('time') ) as userConfigration['time'] )
 
-    function changeTime ( value : time ) : void {
+    function changeTime ( value : userConfigration['time'] ) : void {
         setTime( value )
         localStorage.setItem( 'time' , JSON.stringify(value) );
     }
 
-    type level = 'easy' | 'medium' | 'hard';
+    const [ level , setLevel ] = useState<userConfigration['level'] | null>( localStorage.getItem('level') as userConfigration['level'] )
 
-    const [ level , setLevel ] = useState<level>( () => {
-        const savedLevel = localStorage.getItem('level')
-        return savedLevel === 'medium' || savedLevel === 'hard' ? savedLevel : 'easy'
-    } )
-
-    function changeLevel( value : level ) : void {
+    function changeLevel( value : userConfigration['level'] ) : void {
         setLevel( value )
         localStorage.setItem( 'level' , value )
     }
 
-    type text = 'words' | 'quotes';
+    const [ text , setText ] = useState<userConfigration['text'] | null>( localStorage.getItem('text') as userConfigration['text'] )
 
-    const [ text , setText ] = useState<text>( () => localStorage.getItem('text') === 'quotes' ? 'quotes' : 'words' )
-
-    function changeText( value : text ) : void {
+    function changeText( value : userConfigration['text'] ) : void {
         setText( value )
         localStorage.setItem( 'text' , value )
     }
 
-    const [ punctuation , setPunctuation ] = useState<boolean>( () => localStorage.getItem('punctuation') === 'true' )
+    const [ punctuation , setPunctuation ] = useState<userConfigration['punctuation']>( localStorage.getItem('punctuation') === 'true' )
 
     function changePunctuation( value : boolean ) : void {
-        setPunctuation( value )
-        localStorage.setItem( 'punctuation' , String(value) )
+        setPunctuation( old => !old )
+        localStorage.setItem( 'punctuation' , `${!value}` )
     }
 
-    const [ numbers , setNumbers ] = useState<boolean>( () => localStorage.getItem('numbers') !== 'false' )
+    const [ number , setNumber ] = useState<userConfigration['number']>( localStorage.getItem('number') === 'true' )
 
-    function changeNumbers( value : boolean ) : void {
-        setNumbers( value )
-        localStorage.setItem( 'numbers' , String(value) )
+    function changeNumber( value : boolean ) : void {
+        setNumber( old => !old )
+        localStorage.setItem( 'number' , `${!value}` )
     }
 
     return (
@@ -171,15 +167,15 @@ export function TestConfigration() {
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
                     aria-pressed={ punctuation }
-                    onClick={ () => changePunctuation(!punctuation) }
+                    onClick={ () => changePunctuation( punctuation ) }
                 >
                     Punctuation
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ numbers }
-                    onClick={ () => changeNumbers(!numbers) }
+                    aria-pressed={ number }
+                    onClick={ () => changeNumber( number ) }
                 >
                     Numbers
                 </button>
