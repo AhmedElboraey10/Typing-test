@@ -2,46 +2,73 @@ import { useState } from "react";
 
 export function TestConfigration() {
 
-    type userConfigration = {
-        time : 15 | 30 | 60 | 120 ,
+    type userConfiguration = {
+        time : '15' | '30' | '60' | '120' ,
         level : 'easy' | 'medium' | 'hard' ,
         text : 'words' | 'quotes' ,
         punctuation : boolean ,
         number : boolean
     }
 
-    const [ time , setTime ] = useState<userConfigration['time'] | null>( Number( localStorage.getItem('time') ) as userConfigration['time'] )
-
-    function changeTime ( value : userConfigration['time'] ) : void {
-        setTime( value )
-        localStorage.setItem( 'time' , JSON.stringify(value) );
+    const DefaultUserConfiguraion : userConfiguration = {
+        time : localStorage.getItem('time') as userConfiguration['time'] || '60' ,
+        level : localStorage.getItem('level') as userConfiguration['level'] || "easy" ,
+        text : localStorage.getItem('text') as userConfiguration['text'] || "words" ,
+        punctuation : localStorage.getItem('punctuation') === 'true' ,
+        number : localStorage.getItem('number') === 'true'
     }
 
-    const [ level , setLevel ] = useState<userConfigration['level'] | null>( localStorage.getItem('level') as userConfigration['level'] )
+    const [ userConfigurationState , setUserConfigurationState ] = useState<userConfiguration> (
+        DefaultUserConfiguraion
+    )
 
-    function changeLevel( value : userConfigration['level'] ) : void {
-        setLevel( value )
+    function changeTime ( value : userConfiguration['time'] ) : void {
+        setUserConfigurationState(
+            {
+                ...userConfigurationState ,
+                time : value
+            }
+        )
+        localStorage.setItem( 'time' , value );
+    }
+
+    function changeLevel( value : userConfiguration['level'] ) : void {
+        setUserConfigurationState(
+            {
+                ...userConfigurationState ,
+                level : value
+            }
+        )
         localStorage.setItem( 'level' , value )
     }
 
-    const [ text , setText ] = useState<userConfigration['text'] | null>( localStorage.getItem('text') as userConfigration['text'] )
-
-    function changeText( value : userConfigration['text'] ) : void {
-        setText( value )
+    function changeText( value : userConfiguration['text'] ) : void {
+        setUserConfigurationState(
+            {
+                ...userConfigurationState ,
+                text : value
+            }
+        )
         localStorage.setItem( 'text' , value )
     }
 
-    const [ punctuation , setPunctuation ] = useState<userConfigration['punctuation']>( localStorage.getItem('punctuation') === 'true' )
-
     function changePunctuation( value : boolean ) : void {
-        setPunctuation( old => !old )
+        setUserConfigurationState(
+            {
+                ...userConfigurationState ,
+                punctuation : !value
+            }
+        )
         localStorage.setItem( 'punctuation' , `${!value}` )
     }
 
-    const [ number , setNumber ] = useState<userConfigration['number']>( localStorage.getItem('number') === 'true' )
-
     function changeNumber( value : boolean ) : void {
-        setNumber( old => !old )
+        setUserConfigurationState(
+            {
+                ...userConfigurationState ,
+                number : !value
+            }
+        )
         localStorage.setItem( 'number' , `${!value}` )
     }
 
@@ -54,40 +81,38 @@ export function TestConfigration() {
                 className="flex flex-wrap items-center gap-1.5"
                 data-key="duration"
             >
-                <span
-                    className="mr-0.5 text-[13px] text-mute"
-                >
+                <span className="mr-0.5 text-[13px] text-mute">
                     Time
                 </span>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ time === 15 }
-                    onClick={ () => changeTime(15) }
+                    aria-pressed={ userConfigurationState.time === '15' }
+                    onClick={ () => changeTime('15') }
                 >
                     15
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ time === 30 }
-                    onClick={ () => changeTime(30) }
+                    aria-pressed={ userConfigurationState.time === '30' }
+                    onClick={ () => changeTime('30') }
                 >
                     30
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ time === 60 }
-                    onClick={ () => changeTime(60) }
+                    aria-pressed={ userConfigurationState.time === '60' }
+                    onClick={ () => changeTime('60') }
                 >
                     60
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ time === 120 }
-                    onClick={ () => changeTime(120) }
+                    aria-pressed={ userConfigurationState.time === '120' }
+                    onClick={ () => changeTime('120') }
                 >
                     120
                 </button>
@@ -97,15 +122,13 @@ export function TestConfigration() {
                 className="flex flex-wrap items-center gap-1.5"
                 data-key="level"
             >
-                <span
-                    className="mr-0.5 text-[13px] text-mute"
-                >
+                <span className="mr-0.5 text-[13px] text-mute">
                     Level
                 </span>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ level === 'easy' }
+                    aria-pressed={ userConfigurationState.level === 'easy' }
                     onClick={ () => changeLevel('easy') }
                 >
                     Easy
@@ -113,7 +136,7 @@ export function TestConfigration() {
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ level === 'medium' }
+                    aria-pressed={ userConfigurationState.level === 'medium' }
                     onClick={ () => changeLevel('medium') }
                 >
                     Medium
@@ -121,7 +144,7 @@ export function TestConfigration() {
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ level === 'hard' }
+                    aria-pressed={ userConfigurationState.level === 'hard' }
                     onClick={ () => changeLevel('hard') }
                 >
                     Hard
@@ -132,15 +155,13 @@ export function TestConfigration() {
                 className="flex flex-wrap items-center gap-1.5"
                 data-key="mode"
             >
-                <span
-                    className="mr-0.5 text-[13px] text-mute"
-                >
+                <span className="mr-0.5 text-[13px] text-mute">
                     Text
                 </span>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ text === 'words' }
+                    aria-pressed={ userConfigurationState.text === 'words' }
                     onClick={ () => changeText('words') }
                 >
                     Words
@@ -148,7 +169,7 @@ export function TestConfigration() {
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ text === 'quotes' }
+                    aria-pressed={ userConfigurationState.text === 'quotes' }
                     onClick={ () => changeText('quotes') }
                 >
                     Quotes
@@ -158,24 +179,22 @@ export function TestConfigration() {
             <div
                 className="flex flex-wrap items-center gap-1.5"
             >
-                <span
-                    className="mr-0.5 text-[13px] text-mute"
-                >
+                <span className="mr-0.5 text-[13px] text-mute">
                     Extras
                 </span>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ punctuation }
-                    onClick={ () => changePunctuation( punctuation ) }
+                    aria-pressed={ userConfigurationState.punctuation }
+                    onClick={ () => changePunctuation( userConfigurationState.punctuation ) }
                 >
                     Punctuation
                 </button>
 
                 <button
                     className="cursor-pointer rounded-lg border border-line bg-panel px-2.75 py-1 text-sm/normal text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-pressed:border-key aria-pressed:bg-key aria-pressed:text-key-ink aria-pressed:shadow-[0_2px_0_rgba(0,0,0,0.25)]"
-                    aria-pressed={ number }
-                    onClick={ () => changeNumber( number ) }
+                    aria-pressed={ userConfigurationState.number }
+                    onClick={ () => changeNumber( userConfigurationState.number ) }
                 >
                     Numbers
                 </button>
