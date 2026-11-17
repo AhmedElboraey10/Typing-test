@@ -11,11 +11,13 @@ export type ChangeThemeProps = {
 export function App() {
 
     type Theme = 'light' | 'dark';
-    const [ theme , setTheme ] = useState<Theme>('light')
+    const [ theme , setTheme ] = useState<Theme>( ( localStorage.getItem('theme') as Theme ) || 'dark' );
 
-    function changeTheme () {
-        setTheme( old => old === 'light' ? 'dark' : 'light' );
-        document.documentElement.dataset.theme = theme;
+    function changeTheme() {
+        const newTheme = theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = newTheme;
+        localStorage.setItem( 'theme' , newTheme );
+        setTheme( newTheme );
     }
 
     return (
