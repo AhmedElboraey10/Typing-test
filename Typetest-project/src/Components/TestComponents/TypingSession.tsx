@@ -1,10 +1,72 @@
 import "./TypingSession.css"
+import content  from '../../content.json'
+import type { userConfiguration } from '../../Pages/Test'
+
 const correctCharacter = "text-ink"
 const untouchedCharacter = "text-mute"
 const incorrectCharacter = "rounded-sm bg-bad-bg text-bad"
 const word = "mr-[.6ch] inline-block"
 
-export function TypingSession() {
+export function TypingSession( { userConfigurationState } : { userConfigurationState : userConfiguration} ) {
+
+    type contentExtras = 'plain' | 'punctuation' | 'numbers' | 'punctuationAndNumbers';
+    const extrasResult : () => contentExtras = () => {
+        switch (true) {
+            case ((userConfigurationState.punctuation === true) && (userConfigurationState.number === false)):
+                return 'punctuation'
+            case ((userConfigurationState.punctuation === false) && (userConfigurationState.number === true)):
+                return 'numbers'
+            case ((userConfigurationState.punctuation === true) && (userConfigurationState.number === true)):
+                return 'punctuationAndNumbers'
+        }
+        return 'plain'
+    }
+
+    const data = content[userConfigurationState.text][userConfigurationState.level][extrasResult()]
+
+    // const rawData = data.map( ele => {
+    //         return (
+    //             ele.split('').map( ele => {
+    //                 return (
+    //                     ele
+    //                 )
+    //             }
+
+    //             )
+    //         )
+    //     }
+    // )
+
+    const result = data.map( ele => {
+        return (
+            <span
+                className={word}
+                key={crypto.randomUUID()}
+            >
+                {
+                    ele.split('').map(ele => {
+                        return (
+                            <span
+                                className={untouchedCharacter}
+                                key={crypto.randomUUID()}
+                            >
+                                {ele}
+                            </span>
+                        )
+                    })
+                }
+            </span>
+        )
+    })
+
+    console.log(result)
+
+    function startTimer(e: React.KeyboardEvent<HTMLDivElement>): void {
+        if (e.key === data[0][0]) {
+            console.log('timer started now')
+        }
+    }
+
     return (
         <div
             className="rounded-[14px] border border-line bg-panel p-4"
@@ -21,7 +83,7 @@ export function TypingSession() {
                         className="text-[34px] leading-[1.1] font-bold text-key max-[560px]:text-[26px]"
                         id="live-time"
                     >
-                        30
+                        0
                     </b>
                     <small
                         className="text-xs text-mute"
@@ -53,7 +115,7 @@ export function TypingSession() {
                         className="text-[34px] leading-[1.1] font-bold max-[560px]:text-[26px]"
                         id="live-acc"
                     >
-                        100%
+                        0%
                     </b>
                     <small
                         className="text-xs text-mute"
@@ -75,12 +137,14 @@ export function TypingSession() {
             </div>
 
             <div
+                onKeyDown={startTimer}
                 className="relative max-h-[5.7em] cursor-text select-none overflow-hidden break-normal font-typing text-2xl leading-[1.9] max-[560px]:text-[19px]"
                 id="text-display"
                 tabIndex={ 0 }
                 aria-label="Typing area. Click and start typing."
             >
-                <span
+                {result}
+                {/* <span
                     className={ word }
                 >
                     <span
@@ -234,7 +298,7 @@ export function TypingSession() {
                     className={ `${ word } ${ untouchedCharacter }` }
                 >
                     focus
-                </span>
+                </span> */}
             </div>
 
             <input
