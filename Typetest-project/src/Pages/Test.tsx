@@ -14,67 +14,24 @@ export type userConfiguration = {
 
 export function Test( { changeTheme } : ChangeThemeProps ) {
 
-    const DefaultUserConfiguraion : userConfiguration = {
-        time : localStorage.getItem('time') as userConfiguration['time'] || '60' ,
-        level : localStorage.getItem('level') as userConfiguration['level'] || "easy" ,
-        text : localStorage.getItem('text') as userConfiguration['text'] || "words" ,
-        punctuation : localStorage.getItem('punctuation') === 'true' ,
-        number : localStorage.getItem('number') === 'true'
+    const [ userConfigurationState , setUserConfigurationState ] = useState<userConfiguration>(() => ({
+        time: localStorage.getItem('time') as userConfiguration['time'] || '60',
+        level: localStorage.getItem('level') as userConfiguration['level'] || 'easy',
+        text: localStorage.getItem('text') as userConfiguration['text'] || 'words',
+        punctuation: localStorage.getItem('punctuation') === 'true',
+        number: localStorage.getItem('number') === 'true'
+    }))
+
+    function updateConfig<K extends keyof userConfiguration>(key: K, value: userConfiguration[K]) {
+        setUserConfigurationState(current => ({ ...current, [key]: value }))
+        localStorage.setItem(key, String(value))
     }
 
-    const [ userConfigurationState , setUserConfigurationState ] = useState<userConfiguration> (
-        DefaultUserConfiguraion
-    )
-
-    function changeTime ( value : userConfiguration['time'] ) : void {
-        setUserConfigurationState(
-            {
-                ...userConfigurationState ,
-                time : value
-            }
-        )
-        localStorage.setItem( 'time' , value );
-    }
-
-    function changeLevel( value : userConfiguration['level'] ) : void {
-        setUserConfigurationState(
-            {
-                ...userConfigurationState ,
-                level : value
-            }
-        )
-        localStorage.setItem( 'level' , value )
-    }
-
-    function changeText( value : userConfiguration['text'] ) : void {
-        setUserConfigurationState(
-            {
-                ...userConfigurationState ,
-                text : value
-            }
-        )
-        localStorage.setItem( 'text' , value )
-    }
-
-    function changePunctuation( value : boolean ) : void {
-        setUserConfigurationState(
-            {
-                ...userConfigurationState ,
-                punctuation : !value
-            }
-        )
-        localStorage.setItem( 'punctuation' , `${!value}` )
-    }
-
-    function changeNumber( value : boolean ) : void {
-        setUserConfigurationState(
-            {
-                ...userConfigurationState ,
-                number : !value
-            }
-        )
-        localStorage.setItem( 'number' , `${!value}` )
-    }
+    const changeTime = (value: userConfiguration['time']) => updateConfig('time', value)
+    const changeLevel = (value: userConfiguration['level']) => updateConfig('level', value)
+    const changeText = (value: userConfiguration['text']) => updateConfig('text', value)
+    const changePunctuation = (value: boolean) => updateConfig('punctuation', !value)
+    const changeNumber = (value: boolean) => updateConfig('number', !value)
     return (
         <>
             <Header changeTheme={ changeTheme } />
@@ -90,6 +47,7 @@ export function Test( { changeTheme } : ChangeThemeProps ) {
                     userConfigurationState = {userConfigurationState}
                 />
                 <TypingSession
+                    key={ Object.values(userConfigurationState).join('-') }
                     userConfigurationState = {userConfigurationState}
                 />
             </main>

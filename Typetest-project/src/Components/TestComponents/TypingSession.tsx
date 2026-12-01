@@ -1,334 +1,134 @@
-import "./TypingSession.css"
-import content  from '../../content.json'
+import './TypingSession.css'
 import type { userConfiguration } from '../../Pages/Test'
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router'
+import { saveAttempt } from '../../utils/attempts'
+import {
+    applyKey,
+    createAttempt,
+    createSession,
+    getCurrentItem,
+    getStats,
+    getTypingTest,
+    getVisibleItems,
+    type TypingSessionState
+} from '../../utils/typing'
+import { TypingStats } from './TypingStats'
 
-const correctCharacter = "text-ink"
-const untouchedCharacter = "text-mute"
-const incorrectCharacter = "rounded-sm bg-bad-bg text-bad"
-const word = "mr-[.6ch] inline-block"
+const wordClass = 'mr-[.6ch] inline-block whitespace-nowrap'
+const quoteClass = 'mr-[.6ch] block'
+const caretClass = 'typing-caret -ml-0.5 animate-[typing-caret-blink_1s_steps(1)_infinite] border-l-2 border-key motion-reduce:animate-none'
 
-export function TypingSession( { userConfigurationState } : { userConfigurationState : userConfiguration} ) {
+export function TypingSession({ userConfigurationState }: { userConfigurationState: userConfiguration }) {
+    const test = getTypingTest(userConfigurationState)
+    const limit = Number(userConfigurationState.time)
+    const navigate = useNavigate()
+    const [session, setSession] = useState(() => createSession(test.chars.length))
+    const latestSession = useRef(session)
+    const itemRefs = useRef<(HTMLSpanElement | null)[]>([])
 
-    type contentExtras = 'plain' | 'punctuation' | 'numbers' | 'punctuationAndNumbers';
-    const extrasResult : () => contentExtras = () => {
-        switch (true) {
-            case ((userConfigurationState.punctuation === true) && (userConfigurationState.number === false)):
-                return 'punctuation'
-            case ((userConfigurationState.punctuation === false) && (userConfigurationState.number === true)):
-                return 'numbers'
-            case ((userConfigurationState.punctuation === true) && (userConfigurationState.number === true)):
-                return 'punctuationAndNumbers'
-        }
-        return 'plain'
+    const currentItem = getCurrentItem(test, session.index)
+    const visibleItems = getVisibleItems(test, currentItem)
+
+    function update(next: TypingSessionState) {
+        latestSession.current = next
+        setSession(next)
     }
 
-    const data = content[userConfigurationState.text][userConfigurationState.level][extrasResult()]
+    function finish(next: TypingSessionState, elapsed: number) {
+        if (next.finished) return
 
-    // const rawData = data.map( ele => {
-    //         return (
-    //             ele.split('').map( ele => {
-    //                 return (
-    //                     ele
-    //                 )
-    //             }
+        const done = { ...next, finished: true, timer: Math.min(elapsed, limit) }
+        update(done)
+        saveAttempt(createAttempt(done, test, userConfigurationState, elapsed))
+        navigate('/results')
+    }
 
-    //             )
-    //         )
-    //     }
-    // )
+    useEffect(() => {
+        if (!session.started || session.finished) return
 
-    const result = data.map( ele => {
+        const interval = window.setInterval(() => {
+            const next = { ...latestSession.current, timer: Math.min(latestSession.current.timer + 1, limit) }
+            latestSession.current = next
+            setSession(next)
+        }, 1000)
+
+        const timeout = window.setTimeout(() => {
+            finish({ ...latestSession.current, timer: limit }, limit)
+        }, limit * 1000)
+
+        return () => {
+            window.clearInterval(interval)
+            window.clearTimeout(timeout)
+        }
+        // Configuration changes remount this session.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [session.started, session.finished, limit])
+
+    useEffect(() => {
+        if (test.isQuote) itemRefs.current[currentItem]?.scrollIntoView({ block: 'nearest' })
+    }, [currentItem, test.isQuote])
+
+    function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        if (event.key === 'Tab') event.preventDefault()
+
+        const next = applyKey(session, event.key, test.chars)
+        if (next === session) return
+
+        update(next)
+
+        if (next.index >= test.chars.length) {
+            finish(next, Math.max(session.timer, 1))
+        }
+    }
+
+    const { wpm, accuracy } = getStats(session)
+    const result = visibleItems.map((item, itemIndex) => {
+        const start = test.starts[itemIndex]
+
         return (
             <span
-                className={word}
-                key={crypto.randomUUID()}
+                key={itemIndex}
+                ref={element => { itemRefs.current[itemIndex] = element }}
+                className={test.isQuote ? quoteClass : wordClass}
             >
-                {
-                    ele.split('').map(ele => {
-                        return (
-                            <span
-                                className={untouchedCharacter}
-                                key={crypto.randomUUID()}
-                            >
-                                {ele}
-                            </span>
-                        )
-                    })
-                }
+                {item.split('').map((character, characterIndex) => (
+                    <span
+                        key={characterIndex}
+                        className={`${session.statuses[start + characterIndex]} ${!session.finished && start + characterIndex === session.index ? caretClass : ''}`}
+                    >
+                        {character === ' ' ? '\u00a0' : character}
+                    </span>
+                ))}
+                {!session.finished && itemIndex < test.items.length - 1 && session.index === start + item.length && (
+                    <span className={caretClass} aria-hidden="true" />
+                )}
             </span>
         )
     })
 
-    console.log(result)
-
-    function startTimer(e: React.KeyboardEvent<HTMLDivElement>): void {
-        if (e.key === data[0][0]) {
-            console.log('timer started now')
-        }
-    }
-
     return (
-        <div
-            className="rounded-[14px] border border-line bg-panel p-4"
-        >
-            <div
-                className="mb-2.5 flex items-baseline gap-7 tabular-nums"
-                id="live-stats"
-                aria-live="off"
-            >
-                <div
-                    className="flex flex-col"
-                >
-                    <b
-                        className="text-[34px] leading-[1.1] font-bold text-key max-[560px]:text-[26px]"
-                        id="live-time"
-                    >
-                        0
-                    </b>
-                    <small
-                        className="text-xs text-mute"
-                    >
-                        seconds
-                    </small>
-                </div>
+        <div className="rounded-[14px] border border-line bg-panel p-4">
+            <TypingStats time={Math.min(session.timer, limit)} wpm={wpm} accuracy={accuracy} />
 
-                <div
-                    className="flex flex-col"
-                >
-                    <b
-                        className="text-[34px] leading-[1.1] font-bold max-[560px]:text-[26px]"
-                        id="live-wpm"
-                    >
-                        0
-                    </b>
-                    <small
-                        className="text-xs text-mute"
-                    >
-                        wpm
-                    </small>
-                </div>
-
-                <div
-                    className="flex flex-col"
-                >
-                    <b
-                        className="text-[34px] leading-[1.1] font-bold max-[560px]:text-[26px]"
-                        id="live-acc"
-                    >
-                        0%
-                    </b>
-                    <small
-                        className="text-xs text-mute"
-                    >
-                        accuracy
-                    </small>
-                </div>
+            <div className="mb-3.5 h-1 overflow-hidden rounded bg-line" role="progressbar" aria-label="Time elapsed" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={Math.min(session.timer, limit)}>
+                <i className="block h-full bg-key transition-[width]" style={{ width: `${Math.min(session.timer / limit * 100, 100)}%` }} id="progress" />
             </div>
 
             <div
-                className="mb-3.5 h-1 overflow-hidden rounded bg-line"
-                role="progressbar"
-                aria-label="Time elapsed"
-            >
-                <i
-                    className="block h-full w-[40%] bg-key"
-                    id="progress"
-                ></i>
-            </div>
-
-            <div
-                onKeyDown={startTimer}
-                className="relative max-h-[5.7em] cursor-text select-none overflow-hidden break-normal font-typing text-2xl leading-[1.9] max-[560px]:text-[19px]"
+                onKeyDown={handleKeyDown}
+                className={`relative max-h-[5.7em] cursor-text select-none break-normal font-typing text-2xl leading-[1.9] text-wrap focus:rounded-md focus:outline-2 focus:outline-offset-4 focus:outline-key max-[560px]:text-[19px] ${test.isQuote ? 'custom-scrollbar overflow-x-hidden overflow-y-auto scroll-smooth' : 'overflow-hidden'}`}
                 id="text-display"
-                tabIndex={ 0 }
+                tabIndex={0}
                 aria-label="Typing area. Click and start typing."
             >
                 {result}
-                {/* <span
-                    className={ word }
-                >
-                    <span
-                        className={ correctCharacter }
-                    >
-                        t
-                    </span>
-                    <span
-                        className={ correctCharacter }
-                    >
-                        h
-                    </span>
-                    <span
-                        className={ correctCharacter }
-                    >
-                        e
-                    </span>
-                </span>
-
-                <span
-                    className={ word }
-                >
-                    <span
-                        className={ correctCharacter }
-                    >
-                        q
-                    </span>
-                    <span
-                        className={ correctCharacter }
-                    >
-                        u
-                    </span>
-                    <span
-                        className={ incorrectCharacter }
-                    >
-                        o
-                    </span>
-                    <span
-                        className={ correctCharacter }
-                    >
-                        c
-                    </span>
-                    <span
-                        className={ correctCharacter }
-                    >
-                        k
-                    </span>
-                </span>
-
-                <span
-                    className={ `${ word } [text-decoration:underline_wavy_var(--bad)] underline-offset-[6px]` }
-                >
-                    <span
-                        className={ correctCharacter }
-                    >
-                        b
-                    </span>
-                    <span
-                        className={ incorrectCharacter }
-                    >
-                        e
-                    </span>
-                    <span
-                        className={ correctCharacter }
-                    >
-                        o
-                    </span>
-                    <span
-                        className={ correctCharacter }
-                    >
-                        w
-                    </span>
-                    <span
-                        className="text-bad opacity-80"
-                    >
-                        n
-                    </span>
-                </span>
-
-                <span
-                    className={ word }
-                >
-                    <span
-                        className="typing-caret -ml-0.5 animate-[typing-caret-blink_1s_steps(1)_infinite] border-l-2 border-key motion-reduce:animate-none"
-                    >
-                        f
-                    </span>
-                    <span
-                        className={ untouchedCharacter }
-                    >
-                        o
-                    </span>
-                    <span
-                        className={ untouchedCharacter }
-                    >
-                        x
-                    </span>
-                </span>
-
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    jumps
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    over
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    42
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    lazy
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    dogs
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    and
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    keep
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    typing
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    fast
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    with
-                </span>
-                <span
-                    className={ `${ word } ${ untouchedCharacter }` }
-                >
-                    focus
-                </span> */}
             </div>
 
-            <input
-                className="pointer-events-none absolute h-px w-px opacity-0"
-                id="typing-input"
-                type="text"
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck="false"
-                aria-hidden="true"
-                tabIndex={ -1 }
-            />
-
-            <div
-                className="mt-4.5 flex items-center justify-center gap-2.5 text-[13px] text-mute"
-            >
-                <span>
-                    Timer starts on your first key
-                </span>
-
-                <button
-                    className="cursor-pointer rounded-lg border border-line bg-panel px-3.5 py-1.75 text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key"
-                    id="restart-btn"
-                >
-                    <kbd
-                        className="rounded-[5px] border border-line border-b-2 bg-bg px-1.5 py-px font-typing text-xs"
-                    >
-                        Tab
-                    </kbd>
-                    { " " }Restart
+            <div className="mt-4.5 flex items-center justify-center gap-2.5 text-[13px] text-mute">
+                <span>{test.isQuote ? 'Press Enter after each quote' : 'Timer starts on your first key'}</span>
+                <button className="cursor-pointer rounded-lg border border-line bg-panel px-3.5 py-1.75 text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key" type="button" onClick={() => update(createSession(test.chars.length))}>
+                    <kbd className="rounded-[5px] border border-line border-b-2 bg-bg px-1.5 py-px font-typing text-xs">Tab</kbd> Restart
                 </button>
             </div>
         </div>

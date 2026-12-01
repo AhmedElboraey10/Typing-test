@@ -27,11 +27,11 @@ export function App() {
                 element = { <Test changeTheme={ changeTheme } /> }
             />
             <Route
-                path="/Results"
+                path="/results"
                 element = { <Results changeTheme={ changeTheme } /> }
             />
             <Route
-                path="/History"
+                path="/history"
                 element = { <History changeTheme={ changeTheme } /> }
             />
         </Routes>

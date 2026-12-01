@@ -1,4 +1,8 @@
+import { getLastAttempt } from '../../utils/attempts'
+
 export function ResultsHero() {
+    const attempt = getLastAttempt()
+
     return (
         <section
             className="mb-4 grid grid-cols-2 gap-4"
@@ -16,7 +20,7 @@ export function ResultsHero() {
                     className="block text-[56px] leading-[1.05] font-bold text-key tabular-nums max-[560px]:text-[42px]"
                     id="r-wpm"
                 >
-                    62
+                    {attempt?.wpm ?? 0}
                 </b>
             </div>
 
@@ -32,7 +36,7 @@ export function ResultsHero() {
                     className="block text-[56px] leading-[1.05] font-bold text-key tabular-nums max-[560px]:text-[42px]"
                     id="r-acc"
                 >
-                    94%
+                    {attempt?.accuracy ?? 0}%
                 </b>
             </div>
         </section>
