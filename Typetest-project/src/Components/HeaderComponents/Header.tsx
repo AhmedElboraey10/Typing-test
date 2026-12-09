@@ -9,38 +9,35 @@ type HeaderProps = ChangeThemeProps & {
 const linkClass = "keycap"
 
 export function Header( { changeTheme, settingsOpen, onToggleSettings } : HeaderProps ) {
-    const brand = (
-        <>
-            <i aria-hidden="true" className="brand-mark">
-                ⌨
-            </i>
-            <span className="brand-name">typetest</span>
-            <span className="rail-label hidden translate-y-px sm:inline">/ practice</span>
-        </>
-    )
-
     return (
         <header className="app-header">
-            {onToggleSettings ? (
-                <button
-                    className="brand"
-                    type="button"
-                    aria-expanded={settingsOpen}
-                    aria-controls="config"
-                    aria-label="Show or hide test setup"
-                    title="Show or hide test setup"
-                    onClick={onToggleSettings}
-                >
-                    {brand}
-                    <span className="brand-caret" aria-hidden="true">▾</span>
-                </button>
-            ) : (
+            <div className="header-left">
                 <div className="brand">
-                    {brand}
+                    <i aria-hidden="true" className="brand-mark">
+                        ⌨
+                    </i>
+                    <span className="brand-name">typetest</span>
+                    <span className="rail-label brand-tag hidden sm:inline">/ practice</span>
                 </div>
-            )}
 
-            <div className="flex items-center gap-2">
+                {onToggleSettings && (
+                    <button
+                        className="setup-toggle"
+                        type="button"
+                        aria-expanded={settingsOpen}
+                        aria-controls="config"
+                        aria-label={settingsOpen ? "Hide test setup" : "Show test setup"}
+                        title={settingsOpen ? "Hide test setup" : "Show test setup"}
+                        onClick={onToggleSettings}
+                    >
+                        <span className="setup-gear" aria-hidden="true">⚙</span>
+                        <span>Setup</span>
+                        <span className="setup-caret" aria-hidden="true">▾</span>
+                    </button>
+                )}
+            </div>
+
+            <div className="header-controls">
                 <nav aria-label="Views" className="flex gap-1.5 rounded-xl border border-line bg-panel-2/60 p-1">
                     <NavLink to='/' className={linkClass}>
                         Test

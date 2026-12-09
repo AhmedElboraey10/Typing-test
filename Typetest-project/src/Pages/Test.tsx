@@ -1,7 +1,7 @@
 import { Header } from "../Components/HeaderComponents/Header"
 import { TestConfigration } from "../Components/TestComponents/TestConfigration"
 import { TypingSession } from "../Components/TestComponents/TypingSession"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ChangeThemeProps } from "../App"
 
 export type userConfiguration = {
@@ -34,11 +34,25 @@ export function Test( { changeTheme } : ChangeThemeProps ) {
     const changeNumber = (value: boolean) => updateConfig('number', !value)
 
     // The setup rail is a full column on wide screens; below 1024px it can be
-    // collapsed from the keyboard mark so the stage gets the whole width.
-    const [ settingsOpen, setSettingsOpen ] = useState<boolean>(() => window.innerWidth > 1024)
+    // collapsed from the header control so the stage gets the whole width.
+    const compactQuery = '(max-width: 1024px)'
+    const [ compact, setCompact ] = useState<boolean>(() => window.matchMedia(compactQuery).matches)
+    const [ settingsOpen, setSettingsOpen ] = useState<boolean>(() => !window.matchMedia(compactQuery).matches)
+
+    useEffect(() => {
+        const media = window.matchMedia(compactQuery)
+        const onChange = () => {
+            setCompact(media.matches)
+            // The toggle disappears on wide screens, so never leave the rail
+            // hidden when the layout grows past the compact breakpoint.
+            if (!media.matches) setSettingsOpen(true)
+        }
+
+        media.addEventListener('change', onChange)
+        return () => media.removeEventListener('change', onChange)
+    }, [])
 
     function toggleSettings() {
-        if (!window.matchMedia('(max-width: 1024px)').matches) return
         setSettingsOpen(open => !open)
     }
 
@@ -47,7 +61,7 @@ export function Test( { changeTheme } : ChangeThemeProps ) {
             <Header
                 changeTheme={ changeTheme }
                 settingsOpen={ settingsOpen }
-                onToggleSettings={ toggleSettings }
+                onToggleSettings={ compact ? toggleSettings : undefined }
             />
             <main
                 aria-label="Typing speed test"
