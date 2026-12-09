@@ -17,7 +17,7 @@ import { TypingStats } from './TypingStats'
 
 const wordClass = 'mr-[.6ch] inline-block whitespace-nowrap'
 const quoteClass = 'mr-[.6ch] block'
-const caretClass = 'typing-caret -ml-0.5 animate-[typing-caret-blink_1s_steps(1)_infinite] border-l-2 border-key motion-reduce:animate-none'
+const caretClass = 'typing-caret -ml-0.5 animate-[typing-caret-blink_1s_steps(1)_infinite] border-l-2 border-accent motion-reduce:animate-none'
 
 export function TypingSession({ userConfigurationState }: { userConfigurationState: userConfiguration }) {
     const test = getTypingTest(userConfigurationState)
@@ -70,7 +70,8 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
     }, [currentItem, test.isQuote])
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-        if (event.key === 'Tab') event.preventDefault()
+        // Keep the browser from scrolling the typing area / page on Tab and Space.
+        if (event.key === 'Tab' || event.key === ' ') event.preventDefault()
 
         const next = applyKey(session, event.key, test.chars)
         if (next === session) return
@@ -83,6 +84,9 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
     }
 
     const { wpm, accuracy } = getStats(session)
+    const elapsed = Math.min(session.timer, limit)
+    const progress = Math.min(session.timer / limit * 100, 100)
+    const running = session.started && !session.finished
     const result = visibleItems.map((item, itemIndex) => {
         const start = test.starts[itemIndex]
 
@@ -108,29 +112,64 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
     })
 
     return (
-        <div className="rounded-[14px] border border-line bg-panel p-4">
-            <TypingStats time={Math.min(session.timer, limit)} wpm={wpm} accuracy={accuracy} />
+        <>
+            <section className="typing-stage" aria-label="Typing stage">
+                <div className="stage-progress" role="progressbar" aria-label="Time elapsed" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={elapsed}>
+                    <i style={{ width: `${progress}%` }} id="progress" />
+                </div>
 
-            <div className="mb-3.5 h-1 overflow-hidden rounded bg-line" role="progressbar" aria-label="Time elapsed" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={Math.min(session.timer, limit)}>
-                <i className="block h-full bg-key transition-[width]" style={{ width: `${Math.min(session.timer / limit * 100, 100)}%` }} id="progress" />
-            </div>
+                <div className="stage-inner">
+                    <div className="stage-meta">
+                        <b>{userConfigurationState.text}</b>
+                        <span className="dot" aria-hidden="true">/</span>
+                        <span>{userConfigurationState.level}</span>
+                        <span className="dot" aria-hidden="true">/</span>
+                        <span>{limit}s</span>
+                    </div>
 
-            <div
-                onKeyDown={handleKeyDown}
-                className={`relative max-h-[5.7em] cursor-text select-none break-normal font-typing text-2xl leading-[1.9] text-wrap focus:rounded-md focus:outline-2 focus:outline-offset-4 focus:outline-key max-[560px]:text-[19px] ${test.isQuote ? 'custom-scrollbar overflow-x-hidden overflow-y-auto scroll-smooth' : 'overflow-hidden'}`}
-                id="text-display"
-                tabIndex={0}
-                aria-label="Typing area. Click and start typing."
-            >
-                {result}
-            </div>
+                    <div
+                        onKeyDown={handleKeyDown}
+                        className="stage-text custom-scrollbar"
+                        id="text-display"
+                        tabIndex={0}
+                        aria-label="Typing area. Click and start typing."
+                    >
+                        {result}
+                    </div>
 
-            <div className="mt-4.5 flex items-center justify-center gap-2.5 text-[13px] text-mute">
-                <span>{test.isQuote ? 'Press Enter after each quote' : 'Timer starts on your first key'}</span>
-                <button className="cursor-pointer rounded-lg border border-line bg-panel px-3.5 py-1.75 text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key" type="button" onClick={() => update(createSession(test.chars.length))}>
-                    <kbd className="rounded-[5px] border border-line border-b-2 bg-bg px-1.5 py-px font-typing text-xs">Tab</kbd> Restart
-                </button>
-            </div>
-        </div>
+                    <div className="stage-foot">
+                        <span>
+                            {test.isQuote ? 'Press Enter after each quote' : 'Timer starts on your first key'}
+                        </span>
+                        <button className="keycap" type="button" onClick={() => update(createSession(test.chars.length))}>
+                            <kbd>Tab</kbd> Restart
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <aside className="rail--stats" aria-label="Live statistics">
+                <div className="rail-head">
+                    <h2 className="rail-label">Live</h2>
+                    <span className={`live-state ${running ? 'is-running' : ''}`}>
+                        <i aria-hidden="true" />
+                        {running ? 'running' : 'standby'}
+                    </span>
+                </div>
+
+                <TypingStats time={elapsed} wpm={wpm} accuracy={accuracy} />
+
+                <div className="stats-meta">
+                    <div>
+                        <span>progress</span>
+                        <b>{Math.round(progress)}%</b>
+                    </div>
+                    <div>
+                        <span>remaining</span>
+                        <b>{Math.max(limit - session.timer, 0)}s</b>
+                    </div>
+                </div>
+            </aside>
+        </>
     )
 }

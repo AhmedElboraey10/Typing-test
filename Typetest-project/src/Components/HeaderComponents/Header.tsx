@@ -1,41 +1,38 @@
 import { NavLink } from "react-router"
 import type { ChangeThemeProps } from "../../App"
 
+const linkClass = "keycap"
+
 export function Header( { changeTheme } : ChangeThemeProps ) {
     return (
-        <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xl font-bold tracking-[-0.02em]">
-                <i aria-hidden="true" className="mr-1.5 rounded-md bg-key px-2 py-px not-italic text-key-ink shadow-[0_3px_0_rgba(0,0,0,0.25)]">
+        <header className="app-header">
+            <div className="flex items-center gap-2.5">
+                <i aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-md bg-key text-[15px] not-italic leading-none text-key-ink shadow-[0_2px_0_color-mix(in_srgb,var(--key)_55%,#000)]">
                     ⌨
-                </i>typetest
+                </i>
+                <span className="font-ui text-[19px] font-bold tracking-[-0.03em]">
+                    typetest
+                </span>
+                <span className="rail-label hidden translate-y-px sm:inline">/ practice</span>
             </div>
 
             <div className="flex items-center gap-2">
-                <nav aria-label="Views" className="flex gap-1.5">
-                    <NavLink
-                        to='/'
-                        className="cursor-pointer rounded-lg border border-line bg-panel px-3.5 p-1.75 text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg"
-                    >
+                <nav aria-label="Views" className="flex gap-1.5 rounded-xl border border-line bg-panel-2/60 p-1">
+                    <NavLink to='/' className={linkClass}>
                         Test
                     </NavLink>
 
-                    <NavLink
-                        to='/results'
-                        className="cursor-pointer rounded-lg border border-line bg-panel px-3.5 p-1.75 text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg"
-                    >
+                    <NavLink to='/results' className={linkClass}>
                         Results
                     </NavLink>
 
-                    <NavLink 
-                        to='/history'
-                        className="cursor-pointer rounded-lg border border-line bg-panel px-3.5 py-1.75 text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg"
-                    >
+                    <NavLink to='/history' className={linkClass}>
                         History
                     </NavLink>
                 </nav>
 
                 <button
-                    className="grid h-8.5 w-9 cursor-pointer place-items-center rounded-lg border border-line bg-panel p-0 text-[17px] leading-none text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key"
+                    className="keycap h-[38px] w-10 p-0 text-[16px]"
                     id="theme-toggle"
                     type="button"
                     aria-label="Switch to dark mode"

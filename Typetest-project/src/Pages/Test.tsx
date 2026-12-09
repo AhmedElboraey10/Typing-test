@@ -33,25 +33,38 @@ export function Test( { changeTheme } : ChangeThemeProps ) {
     const changePunctuation = (value: boolean) => updateConfig('punctuation', !value)
     const changeNumber = (value: boolean) => updateConfig('number', !value)
     return (
-        <>
+        <div className="app-shell">
             <Header changeTheme={ changeTheme } />
             <main
                 aria-label="Typing speed test"
+                className="test-workspace"
             >
-                <TestConfigration
-                    changeTime = {changeTime}
-                    changeText = {changeText}
-                    changeLevel = {changeLevel}
-                    changeNumber = {changeNumber}
-                    changePunctuation = {changePunctuation}
-                    userConfigurationState = {userConfigurationState}
-                />
+                <aside className="rail--settings" aria-label="Test settings">
+                    <TestConfigration
+                        changeTime = {changeTime}
+                        changeText = {changeText}
+                        changeLevel = {changeLevel}
+                        changeNumber = {changeNumber}
+                        changePunctuation = {changePunctuation}
+                        userConfigurationState = {userConfigurationState}
+                    />
+                    <p className="rail-tip">
+                        Press <kbd>Tab</kbd> to restart without changing your setup. Preferences stick between visits.
+                    </p>
+                </aside>
                 <TypingSession
                     key={ Object.values(userConfigurationState).join('-') }
                     userConfigurationState = {userConfigurationState}
                 />
             </main>
-        </>
+            <footer className="status-bar">
+                <span className="inline-flex items-center gap-1.5"><kbd>Tab</kbd> restart</span>
+                <span className="inline-flex items-center gap-1.5"><kbd>⌫</kbd> fix a letter</span>
+                <span className="inline-flex items-center gap-1.5"><kbd>↵</kbd> next quote</span>
+                <span className="spacer" />
+                <span className="hidden sm:inline">attempts saved locally</span>
+            </footer>
+        </div>
     )
 }
 
