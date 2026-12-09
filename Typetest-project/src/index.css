@@ -292,6 +292,43 @@ kbd {
     border-bottom: 1px solid var(--line);
 }
 
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--key);
+    color: var(--key-ink);
+    font-size: 15px;
+    font-style: normal;
+    line-height: 1;
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--key) 55%, #000);
+    transition: background-color 0.15s ease;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.brand-caret {
+    display: none;
+}
+
 .test-workspace {
     flex: 1;
     min-height: 0;
@@ -552,6 +589,49 @@ kbd {
     }
 }
 
+/* Collapsible setup below 1024px -------------------------------- */
+
+@media (max-width: 1024px) {
+    .brand {
+        cursor: pointer;
+    }
+
+    .brand:hover .brand-mark {
+        background: color-mix(in srgb, var(--key) 88%, #000);
+    }
+
+    .brand:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 8px;
+    }
+
+    .brand-caret {
+        display: inline-block;
+        margin-left: -2px;
+        font-size: 12px;
+        color: var(--ink);
+        opacity: 0.7;
+        transition: transform 0.15s ease;
+    }
+
+    .brand[aria-expanded="false"] .brand-caret {
+        transform: rotate(-90deg);
+    }
+
+    .test-workspace.is-settings-hidden {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "stats"
+            "stage";
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .test-workspace.is-settings-hidden .rail--settings {
+        display: none;
+    }
+}
+
 /* Mobile: one column -------------------------------------------- */
 
 @media (max-width: 767px) {
@@ -575,6 +655,14 @@ kbd {
         height: 62vh;
         min-height: 360px;
         max-height: 560px;
+    }
+
+    /* On phones the stage comes first, then live stats */
+    .test-workspace.is-settings-hidden {
+        grid-template-areas:
+            "stage"
+            "stats";
+        grid-template-rows: auto auto;
     }
 
     .rail--stats {

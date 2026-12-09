@@ -150,10 +150,10 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
 
             <aside className="rail--stats" aria-label="Live statistics">
                 <div className="rail-head">
-                    <h2 className="rail-label">Live</h2>
+                    <h2 className="rail-label">Live stats</h2>
                     <span className={`live-state ${running ? 'is-running' : ''}`}>
                         <i aria-hidden="true" />
-                        {running ? 'running' : 'standby'}
+                        {running ? 'in progress' : 'idle'}
                     </span>
                 </div>
 

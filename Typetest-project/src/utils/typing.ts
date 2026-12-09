@@ -94,8 +94,13 @@ export function getCurrentItem(test: TypingTest, index: number): number {
     return test.items.findIndex((item, itemIndex) => index <= test.starts[itemIndex] + item.length)
 }
 
+// Number of quote sentences revealed up front. Whole items are always rendered
+// (never half a sentence); this is tuned for the taller typing stage so the
+// visible block stays filled without clipping the next quote.
+const minVisibleQuotes = 6
+
 export function getVisibleItems(test: TypingTest, currentItem: number): string[] {
-    return test.isQuote ? test.items.slice(0, Math.max(3, currentItem + 1)) : test.items
+    return test.isQuote ? test.items.slice(0, Math.max(minVisibleQuotes, currentItem + 1)) : test.items
 }
 
 export function getStats(session: TypingSessionState) {

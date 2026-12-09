@@ -32,12 +32,26 @@ export function Test( { changeTheme } : ChangeThemeProps ) {
     const changeText = (value: userConfiguration['text']) => updateConfig('text', value)
     const changePunctuation = (value: boolean) => updateConfig('punctuation', !value)
     const changeNumber = (value: boolean) => updateConfig('number', !value)
+
+    // The setup rail is a full column on wide screens; below 1024px it can be
+    // collapsed from the keyboard mark so the stage gets the whole width.
+    const [ settingsOpen, setSettingsOpen ] = useState<boolean>(() => window.innerWidth > 1024)
+
+    function toggleSettings() {
+        if (!window.matchMedia('(max-width: 1024px)').matches) return
+        setSettingsOpen(open => !open)
+    }
+
     return (
         <div className="app-shell">
-            <Header changeTheme={ changeTheme } />
+            <Header
+                changeTheme={ changeTheme }
+                settingsOpen={ settingsOpen }
+                onToggleSettings={ toggleSettings }
+            />
             <main
                 aria-label="Typing speed test"
-                className="test-workspace"
+                className={ `test-workspace${ settingsOpen ? '' : ' is-settings-hidden' }` }
             >
                 <aside className="rail--settings" aria-label="Test settings">
                     <TestConfigration

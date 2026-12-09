@@ -2,17 +2,17 @@ export function TypingStats({ time, wpm, accuracy }: { time: number; wpm: number
     return (
         <div className="flex flex-col gap-3" id="live-stats" aria-live="off">
             <Stat id="live-wpm" value={wpm} label="wpm" tone="key" />
-            <Stat id="live-acc" value={`${accuracy}%`} label="accuracy" tone="accent" />
-            <Stat id="live-time" value={time} label="seconds" tone="ink" />
+            <Stat id="live-acc" value={`${accuracy}%`} label="accuracy" tone="ink" />
+            <Stat id="live-time" value={time} label="seconds" tone="mute" />
         </div>
     )
 }
 
-function Stat({ id, value, label, tone }: { id: string; value: number | string; label: string; tone: 'key' | 'accent' | 'ink' }) {
+function Stat({ id, value, label, tone }: { id: string; value: number | string; label: string; tone: 'key' | 'ink' | 'mute' }) {
     const tones = {
         key: 'text-key',
-        accent: 'text-accent',
-        ink: 'text-ink'
+        ink: 'text-ink',
+        mute: 'text-mute'
     } as const
 
     return (
