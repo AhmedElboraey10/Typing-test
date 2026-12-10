@@ -191,7 +191,7 @@ body {
 }
 
 .keycap:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--key);
     outline-offset: 2px;
 }
 
@@ -486,7 +486,7 @@ kbd {
 }
 
 .meta-settings:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--key);
     outline-offset: 2px;
 }
 
@@ -508,8 +508,8 @@ kbd {
 }
 
 .stage-text:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
+    outline: 2px solid color-mix(in srgb, var(--key) 45%, transparent);
+    outline-offset: 0;
 }
 
 .stage-foot {
