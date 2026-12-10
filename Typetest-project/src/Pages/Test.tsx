@@ -33,41 +33,51 @@ export function Test( { changeTheme } : ChangeThemeProps ) {
     const changePunctuation = (value: boolean) => updateConfig('punctuation', !value)
     const changeNumber = (value: boolean) => updateConfig('number', !value)
 
-    // The setup rail is a full column on wide screens; below 1024px it can be
-    // collapsed from the header control so the stage gets the whole width.
-    const compactQuery = '(max-width: 1024px)'
-    const [ compact, setCompact ] = useState<boolean>(() => window.matchMedia(compactQuery).matches)
-    const [ settingsOpen, setSettingsOpen ] = useState<boolean>(() => !window.matchMedia(compactQuery).matches)
+    // Below 1024px the setup rail becomes a slide-over drawer. Wide screens
+    // always show it as a static column, so this state only matters when compact.
+    const [ settingsOpen, setSettingsOpen ] = useState<boolean>(false)
 
     useEffect(() => {
-        const media = window.matchMedia(compactQuery)
-        const onChange = () => {
-            setCompact(media.matches)
-            // The toggle disappears on wide screens, so never leave the rail
-            // hidden when the layout grows past the compact breakpoint.
-            if (!media.matches) setSettingsOpen(true)
+        if (!settingsOpen) return
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setSettingsOpen(false)
         }
 
-        media.addEventListener('change', onChange)
-        return () => media.removeEventListener('change', onChange)
-    }, [])
+        document.addEventListener('keydown', onKeyDown)
+        return () => document.removeEventListener('keydown', onKeyDown)
+    }, [settingsOpen])
 
-    function toggleSettings() {
-        setSettingsOpen(open => !open)
+    function closeSettings() {
+        setSettingsOpen(false)
     }
 
     return (
         <div className="app-shell">
-            <Header
-                changeTheme={ changeTheme }
-                settingsOpen={ settingsOpen }
-                onToggleSettings={ compact ? toggleSettings : undefined }
+            <Header changeTheme={ changeTheme } />
+
+            <div
+                className={ `drawer-scrim${ settingsOpen ? ' is-open' : '' }` }
+                onClick={ closeSettings }
+                aria-hidden="true"
             />
-            <main
-                aria-label="Typing speed test"
-                className={ `test-workspace${ settingsOpen ? '' : ' is-settings-hidden' }` }
-            >
-                <aside className="rail--settings" aria-label="Test settings">
+
+            <main aria-label="Typing speed test" className="test-workspace">
+                <aside
+                    id="config"
+                    className={ `rail--settings${ settingsOpen ? ' is-open' : '' }` }
+                    aria-label="Test settings"
+                >
+                    <button
+                        className="drawer-close"
+                        type="button"
+                        aria-label="Close test setup"
+                        title="Close test setup"
+                        onClick={ closeSettings }
+                    >
+                        ×
+                    </button>
+
                     <TestConfigration
                         changeTime = {changeTime}
                         changeText = {changeText}
@@ -83,6 +93,8 @@ export function Test( { changeTheme } : ChangeThemeProps ) {
                 <TypingSession
                     key={ Object.values(userConfigurationState).join('-') }
                     userConfigurationState = {userConfigurationState}
+                    settingsOpen = { settingsOpen }
+                    onOpenSetup={ () => setSettingsOpen(true) }
                 />
             </main>
             <footer className="status-bar">

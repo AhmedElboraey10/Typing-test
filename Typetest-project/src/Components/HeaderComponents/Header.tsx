@@ -1,38 +1,16 @@
 import { NavLink } from "react-router"
 import type { ChangeThemeProps } from "../../App"
 
-type HeaderProps = ChangeThemeProps & {
-    settingsOpen?: boolean
-    onToggleSettings?: () => void
-}
-
 const linkClass = "keycap"
 
-export function Header( { changeTheme, settingsOpen, onToggleSettings } : HeaderProps ) {
+export function Header( { changeTheme } : ChangeThemeProps ) {
     return (
         <header className="app-header">
-            <div className="header-left">
-                <div className="brand">
-                    <i aria-hidden="true" className="brand-mark">
-                        ⌨
-                    </i>
-                    <span className="brand-name">typetest</span>
-                </div>
-
-                {onToggleSettings && (
-                    <button
-                        className="setup-toggle"
-                        type="button"
-                        aria-expanded={settingsOpen}
-                        aria-controls="config"
-                        aria-label={settingsOpen ? "Hide test setup" : "Show test setup"}
-                        title={settingsOpen ? "Hide test setup" : "Show test setup"}
-                        onClick={onToggleSettings}
-                    >
-                        <span className="setup-gear" aria-hidden="true">⚙</span>
-                        <span>{settingsOpen ? "Hide test setup" : "Show test setup"}</span>
-                    </button>
-                )}
+            <div className="brand">
+                <i aria-hidden="true" className="brand-mark">
+                    ⌨
+                </i>
+                <span className="brand-name">typetest</span>
             </div>
 
             <div className="header-controls">

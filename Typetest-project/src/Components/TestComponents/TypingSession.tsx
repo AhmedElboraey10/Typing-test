@@ -19,7 +19,7 @@ const wordClass = 'mr-[.6ch] inline-block whitespace-nowrap'
 const quoteClass = 'mr-[.6ch] block'
 const caretClass = 'typing-caret -ml-0.5 animate-[typing-caret-blink_1s_steps(1)_infinite] border-l-2 border-accent motion-reduce:animate-none'
 
-export function TypingSession({ userConfigurationState }: { userConfigurationState: userConfiguration }) {
+export function TypingSession({ userConfigurationState, settingsOpen, onOpenSetup }: { userConfigurationState: userConfiguration; settingsOpen: boolean; onOpenSetup: () => void }) {
     const test = getTypingTest(userConfigurationState)
     const limit = Number(userConfigurationState.time)
     const navigate = useNavigate()
@@ -94,7 +94,7 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
             <span
                 key={itemIndex}
                 ref={element => { itemRefs.current[itemIndex] = element }}
-                className={test.isQuote ? quoteClass : wordClass}
+                className={`${test.isQuote ? quoteClass : wordClass}${test.isQuote && itemIndex === currentItem ? ' is-active' : ''}`}
             >
                 {item.split('').map((character, characterIndex) => (
                     <span
@@ -125,6 +125,19 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
                         <span>{userConfigurationState.level}</span>
                         <span className="dot" aria-hidden="true">/</span>
                         <span>{limit}s</span>
+
+                        <button
+                            className="meta-settings"
+                            type="button"
+                            aria-label="Open test setup"
+                            aria-expanded={settingsOpen}
+                            aria-controls="config"
+                            title="Test setup"
+                            onClick={onOpenSetup}
+                        >
+                            <span aria-hidden="true">⚙</span>
+                            <span className="meta-settings-label">Setup</span>
+                        </button>
                     </div>
 
                     <div
