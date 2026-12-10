@@ -33,14 +33,12 @@ Everything runs in the browser — no backend, no account. Preferences and attem
     <td><img src="images/setup.png" alt="Typetest setup drawer"></td>
   </tr>
   <tr>
-    <th colspan="2">Mobile layout</th>
+    <th>Test — dark mode</th>
+    <th>Results — dark mode</th>
   </tr>
   <tr>
-    <td colspan="2">
-      <p align="center">
-        <img src="images/mobile.png" alt="Typetest on a mobile screen" width="300">
-      </p>
-    </td>
+    <td><img src="images/test-dark.png" alt="Typetest test screen in dark mode"></td>
+    <td><img src="images/results-dark.png" alt="Typetest results screen in dark mode"></td>
   </tr>
 </table>
 
