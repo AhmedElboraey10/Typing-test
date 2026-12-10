@@ -6,20 +6,20 @@ export function HistoryStats({ attempts }: { attempts: Attempt[] }) {
     const accuracy = attempts.length ? Math.round(attempts.reduce((sum, attempt) => sum + attempt.accuracy, 0) / attempts.length) : 0
 
     return (
-        <section className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-3" aria-label="Typing history summary">
-            <Stat label="Best WPM" value={best} id="h-best" />
+        <section className="result-stats" aria-label="Typing history summary">
+            <Stat label="Best WPM" value={best} id="h-best" tone="key" />
             <Stat label="Average WPM" value={average} id="h-avg" />
             <Stat label="Avg accuracy" value={`${accuracy}%`} id="h-acc" />
-            <Stat label="Tests taken" value={attempts.length} id="h-count" />
+            <Stat label="Tests taken" value={attempts.length} id="h-count" tone="mute" />
         </section>
     )
 }
 
-function Stat({ label, value, id }: { label: string; value: number | string; id: string }) {
+function Stat({ label, value, id, tone }: { label: string; value: number | string; id: string; tone?: 'key' | 'mute' }) {
     return (
-        <div className="rounded-[14px] border border-line bg-panel px-3.5 py-3">
-            <small className="text-mute">{label}</small>
-            <b className="block text-2xl tabular-nums" id={id}>{value}</b>
+        <div className="result-cell">
+            <small className="rail-label">{label}</small>
+            <b id={id} className={tone === 'key' ? 'is-key' : tone === 'mute' ? 'is-mute' : undefined}>{value}</b>
         </div>
     )
 }

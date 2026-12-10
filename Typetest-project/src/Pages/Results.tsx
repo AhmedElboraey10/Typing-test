@@ -8,17 +8,15 @@ import type { ChangeThemeProps } from "../App"
 
 export function Results( { changeTheme } : ChangeThemeProps ) {
     return (
-        <>
+        <div className="app-shell">
             <Header changeTheme={ changeTheme } />
-            <main
-                aria-label="Typing test results"
-            >
+            <main className="page-body" aria-label="Typing test results">
                 <ResultsHero />
                 <ResultsComparison />
                 <ResultsStats />
                 <TypingReview />
                 <ResultsActions />
             </main>
-        </>
+        </div>
     )
 }

@@ -15,15 +15,13 @@ export function History( { changeTheme } : ChangeThemeProps ) {
     }
 
     return (
-        <>
+        <div className="app-shell">
             <Header changeTheme={ changeTheme } />
-            <main
-                aria-label="Typing test history"
-            >
+            <main className="page-body" aria-label="Typing test history">
                 <HistoryStats attempts={attempts} />
                 <WpmHistoryChart attempts={attempts} />
                 <AttemptsTable attempts={attempts} onClear={clearHistory} />
             </main>
-        </>
+        </div>
     )
 }

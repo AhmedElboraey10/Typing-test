@@ -4,38 +4,17 @@ export function ResultsHero() {
     const attempt = getLastAttempt()
 
     return (
-        <section
-            className="mb-4 grid grid-cols-2 gap-4"
-            aria-label="Test result summary"
-        >
-            <div
-                className="rounded-[14px] border border-line bg-panel p-4"
-            >
-                <small
-                    className="text-mute"
-                >
-                    WPM
-                </small>
-                <b
-                    className="block text-[56px] leading-[1.05] font-bold text-key tabular-nums max-[560px]:text-[42px]"
-                    id="r-wpm"
-                >
+        <section className="result-hero" aria-label="Test result summary">
+            <div className="result-metric">
+                <small className="rail-label">words per minute</small>
+                <b className="result-value" id="r-wpm">
                     {attempt?.wpm ?? 0}
                 </b>
             </div>
 
-            <div
-                className="rounded-[14px] border border-line bg-panel p-4"
-            >
-                <small
-                    className="text-mute"
-                >
-                    Accuracy
-                </small>
-                <b
-                    className="block text-[56px] leading-[1.05] font-bold text-key tabular-nums max-[560px]:text-[42px]"
-                    id="r-acc"
-                >
+            <div className="result-metric">
+                <small className="rail-label">accuracy</small>
+                <b className="result-value is-ink" id="r-acc">
                     {attempt?.accuracy ?? 0}%
                 </b>
             </div>

@@ -17,7 +17,7 @@ import { TypingStats } from './TypingStats'
 
 const wordClass = 'mr-[.6ch] inline-block whitespace-nowrap'
 const quoteClass = 'mr-[.6ch] block'
-const caretClass = 'typing-caret -ml-0.5 animate-[typing-caret-blink_1s_steps(1)_infinite] border-l-2 border-accent motion-reduce:animate-none'
+const caretClass = 'typing-caret -ml-0.5 animate-[typing-caret-blink_1s_steps(1)_infinite] border-l-2 border-key motion-reduce:animate-none'
 
 export function TypingSession({ userConfigurationState, settingsOpen, onOpenSetup }: { userConfigurationState: userConfiguration; settingsOpen: boolean; onOpenSetup: () => void }) {
     const test = getTypingTest(userConfigurationState)
