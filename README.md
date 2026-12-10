@@ -4,7 +4,12 @@ A full-featured typing speed test built with **React 19**, **TypeScript**, **Vit
 
 Everything runs in the browser — no backend, no account. Preferences and attempts stay in `localStorage`.
 
+**Live demo:** [ahmedelboraey10.github.io/Typing-test](https://ahmedelboraey10.github.io/Typing-test/)
+
 <p align="center">
+  <a href="https://ahmedelboraey10.github.io/Typing-test/">
+    <img src="https://img.shields.io/badge/Live_Demo-open-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live demo">
+  </a>
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=0b0b0b" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8">
@@ -163,6 +168,9 @@ Open the local URL printed by Vite. The app stores everything in the browser, so
 
 ```text
 Typing-test/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml           # Builds and deploys to GitHub Pages
 ├── images/                      # README screenshots
 ├── Typetest-project/
 │   ├── public/
@@ -185,6 +193,7 @@ Typing-test/
 
 - Attempts are kept in `localStorage` under `typetest-attempts`; the list is capped to the fifty most recent tests.
 - The test configuration and theme are also persisted locally, so your last setup is waiting when you come back.
+- The live demo is deployed to GitHub Pages from `main` by the workflow in `.github/workflows/deploy.yml`.
 - No analytics, accounts, or API calls are involved.
 
 ---

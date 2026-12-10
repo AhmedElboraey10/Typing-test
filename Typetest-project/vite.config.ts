@@ -4,10 +4,12 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+    // GitHub Pages serves the project from /Typing-test/.
+    base: command === 'build' ? '/Typing-test/' : '/',
     plugins: [
         tailwindcss(),
         react(),
         babel({ presets: [reactCompilerPreset()] })
     ],
-})
+}))

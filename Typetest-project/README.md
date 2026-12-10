@@ -4,6 +4,8 @@ The source of **Typetest**, a keyboard-first typing speed test built with React 
 
 The full project overview, screenshots, and feature notes are in the [root README](../README.md).
 
+**Live demo:** [ahmedelboraey10.github.io/Typing-test](https://ahmedelboraey10.github.io/Typing-test/) — deployed to GitHub Pages from `main` by `.github/workflows/deploy.yml`.
+
 ## Run locally
 
 ```bash
