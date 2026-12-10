@@ -86,7 +86,7 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
     const { wpm, accuracy } = getStats(session)
     const elapsed = Math.min(session.timer, limit)
     const progress = Math.min(session.timer / limit * 100, 100)
-    const running = session.started && !session.finished
+    const quoteNumber = Math.max(currentItem, 0) + 1
     const result = visibleItems.map((item, itemIndex) => {
         const start = test.starts[itemIndex]
 
@@ -139,7 +139,7 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
 
                     <div className="stage-foot">
                         <span>
-                            {test.isQuote ? 'Press Enter after each quote' : 'Timer starts on your first key'}
+                            {test.isQuote ? `Quote ${quoteNumber} of ${test.items.length}` : 'Timer starts on your first key'}
                         </span>
                         <button className="keycap" type="button" onClick={() => update(createSession(test.chars.length))}>
                             <kbd>Tab</kbd> Restart
@@ -151,10 +151,6 @@ export function TypingSession({ userConfigurationState }: { userConfigurationSta
             <aside className="rail--stats" aria-label="Live statistics">
                 <div className="rail-head">
                     <h2 className="rail-label">Live stats</h2>
-                    <span className={`live-state ${running ? 'is-running' : ''}`} role="status">
-                        <i aria-hidden="true" />
-                        {running ? 'Typing now' : 'Ready to type'}
-                    </span>
                 </div>
 
                 <TypingStats time={elapsed} wpm={wpm} accuracy={accuracy} />

@@ -17,7 +17,6 @@ export function Header( { changeTheme, settingsOpen, onToggleSettings } : Header
                         ⌨
                     </i>
                     <span className="brand-name">typetest</span>
-                    <span className="rail-label brand-tag hidden sm:inline">/ practice</span>
                 </div>
 
                 {onToggleSettings && (
@@ -31,8 +30,7 @@ export function Header( { changeTheme, settingsOpen, onToggleSettings } : Header
                         onClick={onToggleSettings}
                     >
                         <span className="setup-gear" aria-hidden="true">⚙</span>
-                        <span>Setup</span>
-                        <span className="setup-caret" aria-hidden="true">▾</span>
+                        <span>{settingsOpen ? "Hide test setup" : "Show test setup"}</span>
                     </button>
                 )}
             </div>

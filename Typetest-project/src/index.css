@@ -326,10 +326,6 @@ kbd {
     letter-spacing: -0.03em;
 }
 
-.brand-tag {
-    transform: translateY(1px);
-}
-
 /* Header control that shows / hides the setup rail below 1024px */
 .setup-toggle {
     display: none;
@@ -377,17 +373,6 @@ kbd {
 
 .setup-toggle[aria-expanded="true"] .setup-gear {
     color: var(--mute);
-}
-
-.setup-caret {
-    font-size: 9px;
-    line-height: 1;
-    color: var(--mute);
-    transition: transform 0.15s ease;
-}
-
-.setup-toggle[aria-expanded="true"] .setup-caret {
-    transform: rotate(180deg);
 }
 
 .test-workspace {
@@ -541,63 +526,6 @@ kbd {
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 18px;
-}
-
-.live-state {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 11px 5px 9px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--panel-2);
-    color: var(--mute);
-    font-family: var(--font-ui);
-    font-size: 11.5px;
-    font-weight: 500;
-    line-height: 1;
-    white-space: nowrap;
-    transition:
-        color 0.2s ease,
-        border-color 0.2s ease,
-        background-color 0.2s ease;
-}
-
-.live-state i {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--mute) 55%, transparent);
-    transition: background-color 0.2s ease;
-}
-
-.live-state.is-running {
-    border-color: color-mix(in srgb, var(--ok) 42%, var(--line));
-    background: color-mix(in srgb, var(--ok) 12%, var(--panel));
-    color: var(--ok);
-}
-
-.live-state.is-running i {
-    background: var(--ok);
-    animation: live-pulse 1.6s ease-out infinite;
-}
-
-@keyframes live-pulse {
-    0% {
-        box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent);
-    }
-
-    70%,
-    100% {
-        box-shadow: 0 0 0 6px transparent;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .live-state.is-running i {
-        animation: none;
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent);
-    }
 }
 
 .stats-meta {

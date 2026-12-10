@@ -74,8 +74,25 @@ export function applyKey(session: TypingSessionState, key: string, chars: string
 
     if (session.finished || session.index >= chars.length) return session
 
-    const expected = chars[session.index] === '\n' ? 'Enter' : chars[session.index]
-    if (expected !== 'Enter' && key.length !== 1) return session
+    // Sentence breaks in quotes mode are real characters. Ignore every other
+    // key until Enter is pressed, so the caret stays at the end of the current
+    // quote instead of sliding into the next one.
+    if (chars[session.index] === '\n') {
+        if (key !== 'Enter') return session
+
+        const statuses = [...session.statuses]
+        statuses[session.index] = typingStyles.correct
+
+        return {
+            ...session,
+            index: session.index + 1,
+            started: true,
+            statuses
+        }
+    }
+
+    const expected = chars[session.index]
+    if (key.length !== 1) return session
 
     const isCorrect = key === expected
     const statuses = [...session.statuses]
